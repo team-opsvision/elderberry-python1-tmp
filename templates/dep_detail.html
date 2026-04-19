@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="no-detail">
+    <div class="no-detail__header">
+      <div class="no-detail__name">{{ dep.name }}</div>
+      <div class="no-detail__version">{{ dep.version }}</div>
+    </div>
+
+    <div class="no-detail__meta">
+      <div class="no-detail__row">
+        <span class="no-detail__label">Version</span>
+        <span class="no-detail__value"><code class="no-code">{{ dep.version }}</code></span>
+      </div>
+      <div class="no-detail__row">
+        <span class="no-detail__label">PURL</span>
+        <span class="no-detail__value"><code class="no-code">{{ dep.purl }}</code></span>
+      </div>
+      <div class="no-detail__row">
+        <span class="no-detail__label">Description</span>
+        <span class="no-detail__value">{{ dep.description }}</span>
+      </div>
+      {% if dep.homepage %}
+      <div class="no-detail__row">
+        <span class="no-detail__label">Homepage</span>
+        <span class="no-detail__value">
+          <a href="{{ dep.homepage }}" target="_blank" rel="noopener">{{ dep.homepage }}</a>
+        </span>
+      </div>
+      {% endif %}
+    </div>
+
+    <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3);">
+      <a href="{{ sonatype_url }}" target="_blank" rel="noopener" class="no-btn no-btn--primary">
+        Research on Sonatype OSS Index ↗
+      </a>
+      <a href="{% url 'home' %}" class="no-btn">&larr; Back to all dependencies</a>
+    </div>
+  </div>
+{% endblock %}

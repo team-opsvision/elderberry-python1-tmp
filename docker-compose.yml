@@ -1,0 +1,15 @@
+services:
+  app:
+    container_name: elderberry-python1
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "8086:8086"
+    volumes:
+      - ./explorer:/app/explorer
+      - ./elderberry:/app/elderberry
+      - ./templates:/app/templates
+      - ./static:/app/static
+      - ./dep-registry.json:/app/dep-registry.json
+    restart: unless-stopped

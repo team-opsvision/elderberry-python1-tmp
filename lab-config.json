@@ -1,0 +1,9 @@
+{
+  "name": "elderberry-python1",
+  "ecosystem": "python",
+  "framework": "django",
+  "frameworkVersion": "5.2",
+  "pythonVersion": "3.12",
+  "localPort": 8086,
+  "iqApplicationId": "elderberry-python1"
+}

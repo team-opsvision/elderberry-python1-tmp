@@ -1,0 +1,5 @@
+applicationId: elderberry-python1
+organization: sample-apps
+stages:
+  build: warn
+  release: warn

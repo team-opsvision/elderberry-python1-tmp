@@ -1,0 +1,30 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page_title %}{{ page_title }} — elderberry-python1{% else %}elderberry-python1{% endif %}</title>
+  <link rel="stylesheet" href="{% static 'nexus-one-theme.css' %}">
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <script src="{% static 'nexus-one-theme.js' %}" defer></script>
+</head>
+<body>
+  <header class="no-header">
+    <div class="no-header__brand">
+      <span class="no-header__title">{{ app_name }}</span>
+      <span class="no-badge no-badge--gray">{{ ecosystem }} / {{ framework }}</span>
+    </div>
+    <div class="no-header__actions">
+      <no-theme-toggle></no-theme-toggle>
+    </div>
+  </header>
+  <main class="no-page">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="no-footer">
+    <span>elderberry-python1</span>
+    <a href="{% url 'info' %}">build info</a>
+    <a href="{% url 'health' %}">health</a>
+  </footer>
+</body>
+</html>

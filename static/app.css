@@ -1,0 +1,4 @@
+.hero { text-align: center; padding: var(--space-8, 48px) 0 var(--space-6, 32px); }
+.hero__title { font-size: 32px; font-weight: 700; margin-bottom: var(--space-2); }
+.hero__subtitle { color: var(--gray-11); font-size: var(--font-size-lg, 16px); margin-bottom: var(--space-5); }
+.dep-count { text-align: center; color: var(--gray-9); font-size: var(--font-size-sm, 13px); margin-top: var(--space-3); }

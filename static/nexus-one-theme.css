@@ -1,0 +1,607 @@
+/*
+ * Sonatype Nexus (TM) Open Source Version
+ * Copyright (c) 2008-present Sonatype, Inc.
+ * All rights reserved. Includes the third-party code listed at http://links.sonatype.com/products/nexus/oss/attributions.
+ *
+ * This program and the accompanying materials are made available under the terms of the Eclipse Public License Version 1.0,
+ * which accompanies this distribution and is available at http://www.eclipse.org/legal/epl-v10.html.
+ *
+ * Sonatype Nexus (TM) Professional Version is available from Sonatype, Inc. "Sonatype" and "Sonatype Nexus" are trademarks
+ * of Sonatype, Inc. Apache Maven is a trademark of the Apache Software Foundation. M2eclipse is a trademark of the
+ * Eclipse Foundation. All other trademarks are the property of their respective owners.
+ */
+
+/**
+ * Nexus One Standalone Theme
+ * Combined from theme-variables.css + design-tokens.css (nexus-internal)
+ * P3 wide-gamut blocks stripped for sample app simplicity.
+ */
+
+/* ===== Sonatype Brand Colors ===== */
+:root {
+  --sona-yellow: #daff02;
+  --sona-orange: #ff9900;
+  --sona-blue: #2d36ec;
+  --sona-navy: #090b2f;
+  --sona-white: #fbfcfa;
+  --sona-green: #00a676;
+  --sona-red: #db2b39;
+  --white: #ffffff;
+  --black: #000000;
+}
+
+/* ===== Radix UI Color System - Light Mode ===== */
+:root, .light, .light-theme, [data-theme="light"] {
+  --blue-1: #fdfdff;
+  --blue-2: #f6f9ff;
+  --blue-3: #ecf2ff;
+  --blue-4: #dde9ff;
+  --blue-5: #cddeff;
+  --blue-6: #bad0ff;
+  --blue-7: #a1bdff;
+  --blue-8: #81a1ff;
+  --blue-9: #2d36ec;
+  --blue-10: #251cd9;
+  --blue-11: #364de8;
+  --blue-12: #1b296a;
+
+  --blue-a1: #0000ff02;
+  --blue-a2: #0055ff09;
+  --blue-a3: #0051ff13;
+  --blue-a4: #005aff22;
+  --blue-a5: #0057ff32;
+  --blue-a6: #0052ff45;
+  --blue-a7: #004cff5e;
+  --blue-a8: #0041ff7e;
+  --blue-a9: #000be8d2;
+  --blue-a10: #0a00d4e3;
+  --blue-a11: #001de2c9;
+  --blue-a12: #001058e4;
+
+  --blue-contrast: #fff;
+  --blue-surface: #f4f8ffcc;
+  --blue-indicator: #2d36ec;
+  --blue-track: #2d36ec;
+
+  --gray-1: #f8f9f7;
+  --gray-2: #f4f5f3;
+  --gray-3: #ebece9;
+  --gray-4: #e3e4e1;
+  --gray-5: #e0e1e6;
+  --gray-6: #d3d4d2;
+  --gray-7: #cdced6;
+  --gray-8: #b9bbc6;
+  --gray-9: #878885;
+  --gray-10: #80838d;
+  --gray-11: #5e605d;
+  --gray-12: #1f201e;
+
+  /* Custom content background gray (between gray-2 and gray-3) */
+  --gray-content-bg: #f0f1ef;
+
+  --slate-1: #fcfcfd;
+  --slate-2: #f9f9fb;
+  --slate-3: #f0f0f3;
+  --slate-4: #e8e8ec;
+  --slate-5: #e0e1e6;
+  --slate-6: #d9d9e0;
+  --slate-7: #cdced6;
+  --slate-8: #b9bbc6;
+  --slate-9: #8b8d98;
+  --slate-10: #80838d;
+  --slate-11: #60646c;
+  --slate-12: #1c2024;
+
+  --slate-a1: #00005502;
+  --slate-a2: #00005506;
+  --slate-a3: #0000330f;
+  --slate-a4: #00002d17;
+  --slate-a5: #0009321f;
+  --slate-a6: #00002f26;
+  --slate-a7: #00062e32;
+  --slate-a8: #00083046;
+  --slate-a9: #00051d74;
+  --slate-a10: #00071b7f;
+  --slate-a11: #0007149f;
+  --slate-a12: #000509e3;
+
+  --slate-contrast: #fff;
+  --slate-surface: #fcfcfdcc;
+  --slate-indicator: #8b8d98;
+  --slate-track: #8b8d98;
+
+  --tomato-1: #fbf8f8;
+  --tomato-2: #fff1ed;
+  --tomato-3: #ffe5dc;
+  --tomato-4: #ffd1c1;
+  --tomato-5: #ffc2af;
+  --tomato-6: #ffb19a;
+  --tomato-7: #fe9e85;
+  --tomato-8: #f48467;
+  --tomato-9: #fe572a;
+  --tomato-10: #f14713;
+  --tomato-11: #d73400;
+  --tomato-12: #5c2a1d;
+
+  --green-1: #f6fbf7;
+  --green-2: #eff8f0;
+  --green-3: #def6e1;
+  --green-4: #cbf1cf;
+  --green-5: #b4eabb;
+  --green-6: #97e1a1;
+  --green-7: #6cd37f;
+  --green-8: #00c04a;
+  --green-9: #00c751;
+  --green-10: #00bb45;
+  --green-11: #00801b;
+  --green-12: #0a4019;
+
+  --green-a1: #5cdd1f08;
+  --green-a2: #30b8100f;
+  --green-a3: #05ca081e;
+  --green-a4: #02c30a31;
+  --green-a5: #03be1449;
+  --green-a6: #01b91666;
+  --green-a7: #02b42092;
+  --green-a8: #00c04a;
+  --green-a9: #00c751;
+  --green-a10: #00bb45;
+  --green-a11: #00801b;
+  --green-a12: #003810f5;
+
+  --green-contrast: #fff;
+  --green-surface: #ecf8eccc;
+  --green-indicator: #00c751;
+  --green-track: #00c751;
+
+  /* Application-specific colors for light mode */
+  --color-text: var(--gray-12);
+  --color-background: var(--gray-content-bg);  /* Content pages background */
+  /* --color-surface remains Radix default (white) for navigation */
+}
+
+/* ===== Radix UI Color System - Dark Mode ===== */
+.dark, .dark-theme, [data-theme="dark"] {
+  --blue-1: #0c111c;
+  --blue-2: #111725;
+  --blue-3: #172448;
+  --blue-4: #1d2e61;
+  --blue-5: #243974;
+  --blue-6: #2d4484;
+  --blue-7: #375098;
+  --blue-8: #405eb2;
+  --blue-9: #3d63dd;
+  --blue-10: #3f5cb0;
+  --blue-11: #93b4ff;
+  --blue-12: #d5e2ff;
+
+  --blue-a1: #0012fb0c;
+  --blue-a2: #1156f916;
+  --blue-a3: #2b64ff3b;
+  --blue-a4: #3567ff56;
+  --blue-a5: #3f71fd6b;
+  --blue-a6: #4b7afd7c;
+  --blue-a7: #5480ff91;
+  --blue-a8: #5783ffad;
+  --blue-a9: #4571ffdb;
+  --blue-a10: #5580feab;
+  --blue-a11: #93b4ff;
+  --blue-a12: #d5e2ff;
+
+  --blue-contrast: #fff;
+  --blue-surface: #111d3980;
+  --blue-indicator: #3d63dd;
+  --blue-track: #3d63dd;
+
+  --gray-1: #10110f;
+  --gray-2: #191a18;
+  --gray-3: #222321;
+  --gray-4: #292a28;
+  --gray-5: #2e3135;
+  --gray-6: #3a3b39;
+  --gray-7: #43484e;
+  --gray-8: #5a6169;
+  --gray-9: #6e6f6d;
+  --gray-10: #777b84;
+  --gray-11: #b3b5b2;
+  --gray-12: #eeefed;
+
+  --slate-1: #111113;
+  --slate-2: #18191b;
+  --slate-3: #212225;
+  --slate-4: #272a2d;
+  --slate-5: #2e3135;
+  --slate-6: #363a3f;
+  --slate-7: #43484e;
+  --slate-8: #5a6169;
+  --slate-9: #696e77;
+  --slate-10: #777b84;
+  --slate-11: #b0b4ba;
+  --slate-12: #edeef0;
+
+  --slate-a1: #00005503;
+  --slate-a2: #d8f4f609;
+  --slate-a3: #ddeaf814;
+  --slate-a4: #d3edf81b;
+  --slate-a5: #d9edfe23;
+  --slate-a6: #d6ebfd2d;
+  --slate-a7: #d9edfe3c;
+  --slate-a8: #d9edfe58;
+  --slate-a9: #dfebfd68;
+  --slate-a10: #e5edfe76;
+  --slate-a11: #f1f7feb2;
+  --slate-a12: #fcfdffed;
+
+  --slate-contrast: #fff;
+  --slate-surface: #11111380;
+  --slate-indicator: #696e77;
+  --slate-track: #696e77;
+
+  --tomato-1: #160f0d;
+  --tomato-2: #1f1412;
+  --tomato-3: #39170f;
+  --tomato-4: #501404;
+  --tomato-5: #601b09;
+  --tomato-6: #702816;
+  --tomato-7: #893824;
+  --tomato-8: #b1492f;
+  --tomato-9: #fe572a;
+  --tomato-10: #f04918;
+  --tomato-11: #ff9576;
+  --tomato-12: #ffd5c9;
+
+  --green-1: #0b130c;
+  --green-2: #111b13;
+  --green-3: #142c18;
+  --green-4: #0e3d19;
+  --green-5: #114b20;
+  --green-6: #165b28;
+  --green-7: #1a6c30;
+  --green-8: #197f37;
+  --green-9: #00c751;
+  --green-10: #00bb45;
+  --green-11: #32da63;
+  --green-12: #abf6b5;
+
+  --green-a1: #00bb0003;
+  --green-a2: #12f9400b;
+  --green-a3: #2cff4f1d;
+  --green-a4: #02fb3c30;
+  --green-a5: #11fc4e3f;
+  --green-a6: #21fd5a50;
+  --green-a7: #29fe6262;
+  --green-a8: #23ff6476;
+  --green-a9: #00ff65c3;
+  --green-a10: #00fe59b7;
+  --green-a11: #38fe71d8;
+  --green-a12: #b0febbf6;
+
+  --green-contrast: #fff;
+  --green-surface: #11251580;
+  --green-indicator: #00c751;
+  --green-track: #00c751;
+
+  /* Application-specific colors for dark mode - using Radix defaults */
+  --color-text: var(--gray-12);
+}
+
+/* Font configuration - Nexus uses system fonts */
+.radix-themes {
+  --default-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', system-ui, sans-serif;
+  --code-font-family: 'Menlo', 'Monaco', 'Courier New', ui-monospace, 'Roboto Mono', Consolas, 'Liberation Mono', monospace;
+}
+
+/* ===== Design Tokens ===== */
+
+:root {
+  /* ===== Semantic Colors - from theme-variables (ux-standards) ===== */
+  --color-primary: var(--blue-9);
+  --color-primary-hover: var(--blue-10);
+  --color-primary-active: var(--blue-11);
+
+  /* Neutral palette - aliases to theme-variables gray scale */
+  --color-neutral-50: var(--gray-1);
+  --color-neutral-100: var(--gray-2);
+  --color-neutral-200: var(--gray-3);
+  --color-neutral-300: var(--gray-4);
+  --color-neutral-400: var(--gray-6);
+  --color-neutral-500: var(--gray-8);
+  --color-neutral-600: var(--gray-9);
+  --color-neutral-700: var(--gray-10);
+  --color-neutral-800: var(--gray-11);
+  --color-neutral-900: var(--gray-12);
+
+  /* Semantic colors - from theme-variables */
+  --color-surface-secondary: var(--gray-2);
+  --color-surface-hover: var(--gray-3);
+  --color-border: var(--gray-6);
+  --color-text-secondary: var(--gray-11);
+  --color-text-tertiary: var(--gray-9);
+  --color-text-contrast: var(--white);
+  --color-selection: var(--blue-3);
+
+  /* Status colors - from Radix/theme-variables */
+  --color-success: var(--green-9);
+  --color-success-bg: var(--green-2);
+  --color-success-background: var(--green-2);
+  --color-warning: var(--amber-9);
+  --color-warning-bg: var(--amber-2);
+  --color-warning-background: var(--amber-2);
+  --color-error: var(--red-9);
+  --color-error-bg: var(--red-2);
+  --color-error-background: var(--red-2);
+  --color-info: var(--blue-9);
+  --color-info-bg: var(--blue-2);
+  --color-info-background: var(--blue-2);
+
+  /* ===== Spacing Scale ===== */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+
+  /* ===== Typography Scale ===== */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-family-mono: 'Menlo', 'Monaco', 'Courier New', monospace;
+
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-base: 1rem;    /* 16px */
+  --font-size-lg: 1.125rem;  /* 18px */
+  --font-size-xl: 1.25rem;   /* 20px */
+  --font-size-2xl: 1.5rem;   /* 24px */
+  --font-size-3xl: 1.875rem; /* 30px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ===== Border Radius ===== */
+  --radius-sm: 0.25rem;  /* 4px */
+  --radius-md: 0.375rem; /* 6px */
+  --radius-lg: 0.5rem;   /* 8px */
+  --radius-xl: 0.75rem;  /* 12px */
+  --radius-full: 9999px;
+
+  /* ===== Shadows ===== */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* ===== Transitions ===== */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* ===== Z-Index Scale ===== */
+  --z-dropdown: 1000;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+/* ===== Component-Specific Tokens ===== */
+
+/* Card */
+:root {
+  --card-background: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-padding: var(--space-6);
+  --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-sm);
+}
+
+/* Button */
+:root {
+  --button-height-sm: 2rem;
+  --button-height-md: 2.5rem;
+  --button-height-lg: 3rem;
+  --button-padding-x-sm: var(--space-3);
+  --button-padding-x-md: var(--space-4);
+  --button-padding-x-lg: var(--space-6);
+  --button-radius: var(--radius-md);
+}
+
+/* Dialog */
+:root {
+  --dialog-background: var(--color-surface);
+  --dialog-overlay-bg: rgb(0 0 0 / 0.5);
+  --dialog-padding: var(--space-6);
+  --dialog-radius: var(--radius-xl);
+  --dialog-shadow: var(--shadow-xl);
+}
+
+/* Loading Spinner */
+:root {
+  --spinner-size-sm: 1rem;
+  --spinner-size-md: 1.5rem;
+  --spinner-size-lg: 2rem;
+  --spinner-border-width: 2px;
+}
+
+/* ===== Global Dark Mode Dropdown Fix ===== */
+[data-theme="dark"] [role="listbox"],
+[data-theme="dark"] .settings-combobox__listbox,
+[data-theme="dark"] .searchable-select__dropdown,
+[data-theme="dark"] .searchable-select__search,
+[data-theme="dark"] .jdbc-param-editor__dropdown,
+[data-theme="dark"] .routing-rule-matcher__dropdown,
+.dark [role="listbox"],
+.dark .settings-combobox__listbox,
+.dark .searchable-select__dropdown,
+.dark .searchable-select__search,
+.dark .jdbc-param-editor__dropdown,
+.dark .routing-rule-matcher__dropdown {
+  background-color: var(--gray-2) !important;
+  border-color: var(--gray-6) !important;
+  color: var(--gray-12) !important;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08) !important;
+}
+
+[data-theme="dark"] [role="option"],
+[data-theme="dark"] .settings-combobox__option,
+[data-theme="dark"] .searchable-select__option,
+.dark [role="option"],
+.dark .settings-combobox__option,
+.dark .searchable-select__option {
+  color: var(--gray-12) !important;
+}
+
+[data-theme="dark"] [role="option"]:hover,
+[data-theme="dark"] [role="option"][aria-selected="true"],
+[data-theme="dark"] .settings-combobox__option:hover,
+[data-theme="dark"] .settings-combobox__option--highlighted,
+[data-theme="dark"] .searchable-select__option:hover,
+[data-theme="dark"] .searchable-select__option--highlighted,
+.dark [role="option"]:hover,
+.dark [role="option"][aria-selected="true"],
+.dark .settings-combobox__option:hover,
+.dark .settings-combobox__option--highlighted,
+.dark .searchable-select__option:hover,
+.dark .searchable-select__option--highlighted {
+  background-color: var(--gray-3) !important;
+}
+
+/* ===== Utility Classes for Sample Apps ===== */
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-size: var(--font-size-md, 14px);
+  color: var(--color-text, var(--gray-12));
+  background: var(--color-background, var(--gray-1));
+  line-height: 1.5;
+}
+
+.no-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface, var(--gray-2));
+  border-bottom: 1px solid var(--color-border, var(--gray-6));
+}
+.no-header__brand { display: flex; align-items: center; gap: var(--space-3); }
+.no-header__title { font-size: var(--font-size-lg, 16px); font-weight: 600; color: var(--color-text, var(--gray-12)); }
+.no-header__actions { display: flex; align-items: center; gap: var(--space-2); }
+
+.no-badge {
+  display: inline-flex; align-items: center;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs, 11px); font-weight: 500;
+  border-radius: var(--radius-sm, 4px);
+  background: var(--accent-3); color: var(--accent-11);
+}
+.no-badge--gray { background: var(--gray-3); color: var(--gray-11); }
+
+.no-page { max-width: 960px; margin: 0 auto; padding: var(--space-6) var(--space-5); }
+
+.no-card {
+  background: var(--color-surface, var(--gray-2));
+  border: 1px solid var(--color-border, var(--gray-6));
+  border-radius: var(--radius-md, 6px); padding: var(--space-4);
+}
+
+.no-search { position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
+.no-search__input {
+  width: 100%; padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-lg, 16px);
+  border: 2px solid var(--color-border, var(--gray-6));
+  border-radius: var(--radius-lg, 8px);
+  background: var(--color-background, var(--gray-1));
+  color: var(--color-text, var(--gray-12)); outline: none;
+  transition: border-color 0.15s;
+}
+.no-search__input:focus { border-color: var(--accent-9); }
+.no-search__results {
+  position: absolute; top: 100%; left: 0; right: 0;
+  margin-top: var(--space-1);
+  background: var(--color-surface, var(--gray-2));
+  border: 1px solid var(--color-border, var(--gray-6));
+  border-radius: var(--radius-md, 6px); max-height: 400px;
+  overflow-y: auto; z-index: 100;
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0,0,0,0.1));
+}
+.no-search__item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--space-2) var(--space-3); cursor: pointer;
+  text-decoration: none; color: var(--color-text, var(--gray-12));
+}
+.no-search__item:hover { background: var(--accent-3); }
+.no-search__item-name { font-weight: 500; }
+.no-search__item-version { color: var(--gray-9); font-size: var(--font-size-sm, 13px); }
+
+.no-dep-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-3); margin-top: var(--space-5);
+}
+.no-dep-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--color-surface, var(--gray-2));
+  border: 1px solid var(--color-border, var(--gray-6));
+  border-radius: var(--radius-md, 6px); padding: var(--space-3);
+  transition: border-color 0.15s;
+}
+.no-dep-card:hover { border-color: var(--accent-9); }
+.no-dep-card__name { font-weight: 600; font-size: var(--font-size-md, 14px); }
+.no-dep-card__version { color: var(--gray-9); font-size: var(--font-size-sm, 13px); }
+.no-dep-card__desc { color: var(--gray-11); font-size: var(--font-size-sm, 13px); margin-top: var(--space-1); }
+
+.no-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm, 13px); font-weight: 500;
+  border: 1px solid var(--color-border, var(--gray-6));
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-surface, var(--gray-2));
+  color: var(--color-text, var(--gray-12)); cursor: pointer;
+  transition: background 0.15s;
+}
+.no-btn:hover { background: var(--gray-3); }
+.no-btn--primary { background: var(--accent-9); color: white; border-color: var(--accent-9); }
+.no-btn--primary:hover { background: var(--accent-10); }
+
+.no-code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: var(--font-size-sm, 13px);
+  background: var(--gray-3); padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm, 4px);
+}
+
+.no-footer {
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--space-4); padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border, var(--gray-6));
+  color: var(--gray-9); font-size: var(--font-size-sm, 13px);
+}
+.no-footer a { color: var(--accent-9); text-decoration: none; }
+.no-footer a:hover { text-decoration: underline; }
+
+.no-detail { max-width: 640px; }
+.no-detail__header { margin-bottom: var(--space-5); }
+.no-detail__name { font-size: var(--font-size-xxl, 24px); font-weight: 700; }
+.no-detail__version { color: var(--gray-9); font-size: var(--font-size-lg, 16px); }
+.no-detail__meta { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+.no-detail__row { display: flex; gap: var(--space-3); }
+.no-detail__label { font-weight: 500; min-width: 100px; color: var(--gray-11); }
+.no-detail__value { color: var(--color-text, var(--gray-12)); }
+
+.no-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border: none;
+  border-radius: var(--radius-sm, 4px);
+  background: transparent; color: var(--gray-11); cursor: pointer;
+}
+.no-icon-btn:hover { background: var(--gray-3); }

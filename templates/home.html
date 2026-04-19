@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="hero">
+    <h1 class="hero__title">{{ app_name }}</h1>
+    <p class="hero__subtitle">Dependency Explorer — {{ ecosystem }} / {{ framework }}</p>
+
+    <no-dep-search data-deps='{{ deps_json }}'>
+      <div class="no-search">
+        <input type="text" class="no-search__input" placeholder="Search dependencies by name or version..." autocomplete="off">
+        <div class="no-search__results" style="display:none;"></div>
+      </div>
+    </no-dep-search>
+
+    <p class="dep-count">Tracking {{ dep_count }} direct dependencies</p>
+  </div>
+
+  <div class="no-dep-grid">
+    {% for dep in deps %}
+    <a href="{% url 'dep_detail' dep.name dep.version %}" class="no-dep-card">
+      <div class="no-dep-card__name">{{ dep.name }}</div>
+      <div class="no-dep-card__version">{{ dep.version }}</div>
+      <div class="no-dep-card__desc">{{ dep.description }}</div>
+    </a>
+    {% endfor %}
+  </div>
+{% endblock %}
